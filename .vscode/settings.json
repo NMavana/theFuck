@@ -1,8 +1,10 @@
 {
-    "files.readonlyInclude": {
-        "**/tableOfContent.md": true
-    },
-    "workbench.editorAssociations": {
-        "**/tableOfContent.md": "vscode.markdown.preview.editor"
-    }
+  "files.readonlyInclude": {
+    "**/tableOfContent.md": true
+  },
+  "workbench.editorAssociations": {
+    "**/tableOfContent.md": "vscode.markdown.preview.editor"
+  },
+  "python.analysis.typeCheckingMode": "off",
+  "python.analysis.autoImportCompletions": true
 }
