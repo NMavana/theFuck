@@ -1,0 +1,8 @@
+{
+    "files.readonlyInclude": {
+        "**/tableOfContent.md": true
+    },
+    "workbench.editorAssociations": {
+        "**/tableOfContent.md": "vscode.markdown.preview.editor"
+    }
+}
