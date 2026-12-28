@@ -1,6 +1,7 @@
 """Représentation d'une commande shell et intégration bash/zsh/fish."""
 import re
 import shlex
+import shutil
 import subprocess
 from dataclasses import dataclass
 
@@ -53,10 +54,19 @@ def is_dangerous(script, extra_patterns=None):
     return any(re.search(p, script, re.IGNORECASE) for p in patterns)
 
 
+def _get_shell_executable():
+    """Préfère bash, mais accepte sh sur les systèmes qui ne l'installent pas."""
+    for shell_name in ("bash", "sh"):
+        executable = shutil.which(shell_name)
+        if executable:
+            return executable
+    raise FileNotFoundError("Aucun shell compatible trouvé (bash ou sh requis).")
+
+
 def run_command(script, timeout=None):
     """Relance une commande et capture stdout/stderr/code de retour.
-    Utilise bash explicitement (plutôt que /bin/sh) pour que les messages
-    d'erreur correspondent à ceux du shell interactif de l'utilisateur.
+    Préfère bash pour conserver les messages d'erreur habituels, avec un
+    repli sur sh pour les systèmes qui ne fournissent pas bash.
 
     Si `timeout` (secondes) est fourni et dépassé (ex: la commande attend une
     entrée utilisateur), retourne (None, stdout_partiel, stderr_partiel) au
@@ -65,7 +75,7 @@ def run_command(script, timeout=None):
         proc = subprocess.run(
             script,
             shell=True,
-            executable="/bin/bash",
+            executable=_get_shell_executable(),
             text=True,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,

@@ -10,7 +10,7 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-Les 38 tests doivent tous passer avant toute modification.
+La suite de tests doit passer avant toute modification.
 
 ## Organisation du dépôt
 
@@ -26,7 +26,7 @@ thefuck/
 │   └── rules/            # une règle = un fichier (voir docs/RULES.md)
 ├── tests/
 ├── docs/                 # cette documentation
-└── .github/workflows/    # CI (pytest sur Python 3.9 à 3.12)
+└── .github/workflows/    # CI (Python 3.9 à 3.15 et plusieurs distributions Linux)
 ```
 
 Voir `docs/ARCHITECTURE.md` pour le rôle de chaque module et les décisions
@@ -79,9 +79,11 @@ pytest tests/test_rules.py    # une règle en particulier
 pytest -k apt                 # tests dont le nom contient "apt"
 ```
 
-La CI (`.github/workflows/tests.yml`) relance la suite sur Python 3.9, 3.10,
-3.11 et 3.12 à chaque push/PR — un correctif qui ne fonctionne que sur une
-version ne sera pas détecté localement si vous n'en testez qu'une.
+La CI (`.github/workflows/tests.yml`) relance la suite sur Python 3.9 à 3.15
+et la dernière version stable de Python 3 sur Ubuntu 24.04, puis sur le Python
+système d'Ubuntu, Debian, Fedora et Alpine. Un correctif qui ne fonctionne que
+sur une version ou une distribution ne sera pas détecté localement si vous
+n'en testez qu'une.
 
 ## Style
 

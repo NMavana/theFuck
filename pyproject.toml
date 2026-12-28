@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "thefuck"
 version = "0.2.0"
-description = "Correcteur de commandes shell (clone moderne de thefuck, compatible Python 3.9+ / Ubuntu 24.04)"
+description = "Correcteur de commandes shell Linux (Python 3.9+)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

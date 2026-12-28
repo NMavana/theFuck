@@ -1,8 +1,16 @@
 # thefuck
 
 Clone moderne de [`thefuck`](https://github.com/nvbn/thefuck), compatible
-Python 3.9+ (donc Ubuntu 24.04 / Python 3.12), sans dépendance à `distutils`,
-avec affichage coloré via [`rich`](https://github.com/Textualize/rich).
+Linux et Python 3.9+, sans dépendance à `distutils`, avec affichage coloré via
+[`rich`](https://github.com/Textualize/rich).
+
+Ubuntu 24.04 est la plateforme de référence. La CI vérifie aussi Debian stable,
+Fedora et Alpine avec leur Python système. Les gestionnaires de paquets couverts
+incluent apt, dnf, yum, pacman, zypper, apk et xbps.
+La version minimale de Python reste 3.9 : si une distribution fournit une
+version plus ancienne par défaut, il faut installer un interpréteur plus récent.
+L'exécution préfère bash et se replie sur sh ; les messages d'erreur variant
+selon le shell et la distribution, certaines règles peuvent être spécifiques.
 
 ## Installation
 
@@ -181,12 +189,12 @@ fiable que la recherche dans `$PATH`), `dirty_unzip`, `sl_ls`,
 `pip_module_not_found` (suggère `pip install <module>` sur un
 `ModuleNotFoundError`), `apt_no_package`, `apt_invalid_operation` (corrige
 une sous-commande apt mal orthographiée, ex: `apt updates` → `apt update`)
-et `pkg_manager_refresh` (rafraîchissent le cache apt/dnf/yum/pacman/zypper
-quand un paquet est introuvable), `docker_not_running` (démarre le service
-Docker), `ssh_host_key_changed` (nettoie `known_hosts` après un changement
-de clé), `npm_missing_script` (corrige une faute de frappe dans un script
-`npm`/`yarn` d'après `package.json`), `tar_wrong_compression` (laisse `tar`
-détecter le format automatiquement).
+et `pkg_manager_refresh` (rafraîchit l'index apt/dnf/yum/pacman/zypper, apk et
+xbps-install quand un paquet est introuvable), `docker_not_running` (démarre le
+service Docker), `ssh_host_key_changed` (nettoie `known_hosts` après un
+changement de clé), `npm_missing_script` (corrige une faute de frappe dans un
+script `npm`/`yarn` d'après `package.json`), `tar_wrong_compression` (laisse
+`tar` détecter le format automatiquement).
 
 `fuck --list-rules` affiche la liste à jour avec les priorités.
 
@@ -199,7 +207,9 @@ pytest
 ```
 
 Une CI GitHub Actions (`.github/workflows/tests.yml`) lance la suite sur
-Python 3.9 à 3.12 à chaque push/PR.
+Python 3.9 à 3.15 ainsi que sur la dernière version stable de Python 3, sur
+Ubuntu 24.04. Elle vérifie aussi le Python système sur Ubuntu, Debian, Fedora
+et Alpine à chaque push/PR.
 
 ## Documentation
 

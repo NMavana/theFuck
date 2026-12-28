@@ -26,7 +26,7 @@ fuck --list-rules
 | 300 | `pip_module_not_found` | `ModuleNotFoundError` / `ImportError` | `pip install <module> && <commande>` |
 | 350 | `apt_invalid_operation` | `apt`/`apt-get` : "Invalid operation" | Corrige la sous-commande par comparaison avec la liste réelle (`update`, `install`, `remove`...) |
 | 400 | `apt_no_package` | `apt install` : "Unable to locate package" | `sudo apt-get update && <commande>` |
-| 400 | `pkg_manager_refresh` | `dnf`/`yum`/`pacman`/`zypper` : paquet introuvable | Rafraîchit le cache du gestionnaire concerné avant de réessayer |
+| 400 | `pkg_manager_refresh` | `dnf`/`yum`/`pacman`/`zypper`/`apk`/`xbps-install` : paquet introuvable | Rafraîchit l'index du gestionnaire concerné avant de réessayer |
 | 850 | `cd_correction` | `cd` : "No such file or directory" | Corrige une faute de frappe dans le nom de dossier (comparaison avec les dossiers du parent) |
 | 900 | `cd_mkdir` | `cd` : dossier inexistant (si `cd_correction` n'a pas trouvé de faute de frappe) | `mkdir -p <dossier> && cd <dossier>` |
 | 1000 | `cd_parent` | `cd..` | `cd ..` |

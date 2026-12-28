@@ -115,10 +115,82 @@ def test_tar_wrong_compression():
     assert tar_wrong_compression.get_new_command(cmd) == "tar -xf archive.tar.bz2"
 
 
-def test_pkg_manager_refresh_dnf():
+def _mock_unprivileged_user(monkeypatch):
+    from thefuck.rules import pkg_manager_refresh
+
+    monkeypatch.setattr(pkg_manager_refresh.os, "geteuid", lambda: 1000)
+    monkeypatch.setattr(
+        pkg_manager_refresh.shutil, "which",
+        lambda command: "/usr/bin/sudo" if command == "sudo" else None,
+    )
+
+
+def test_pkg_manager_refresh_dnf(monkeypatch):
+    _mock_unprivileged_user(monkeypatch)
     cmd = Command(script="dnf install libfoo", stderr="Error: No match for argument: libfoo")
     assert pkg_manager_refresh.match(cmd)
     assert pkg_manager_refresh.get_new_command(cmd) == "sudo dnf makecache && dnf install libfoo"
+
+
+def test_pkg_manager_refresh_sudo_dnf():
+    cmd = Command(
+        script="sudo dnf install libfoo",
+        stderr="Error: No match for argument: libfoo",
+    )
+    assert pkg_manager_refresh.match(cmd)
+    assert pkg_manager_refresh.get_new_command(cmd) == (
+        "sudo dnf makecache && sudo dnf install libfoo"
+    )
+
+
+def test_pkg_manager_refresh_apk(monkeypatch):
+    _mock_unprivileged_user(monkeypatch)
+    cmd = Command(
+        script="apk add libfoo",
+        stderr="ERROR: unable to select packages: libfoo (no such package)",
+    )
+    assert pkg_manager_refresh.match(cmd)
+    assert pkg_manager_refresh.get_new_command(cmd) == "sudo apk update && apk add libfoo"
+
+
+def test_pkg_manager_refresh_xbps(monkeypatch):
+    _mock_unprivileged_user(monkeypatch)
+    cmd = Command(
+        script="doas xbps-install libfoo",
+        stderr="Package `libfoo' not found in repository pool.",
+    )
+    assert pkg_manager_refresh.match(cmd)
+    assert pkg_manager_refresh.get_new_command(cmd) == (
+        "doas xbps-install -S && doas xbps-install libfoo"
+    )
+
+
+def test_pkg_manager_refresh_does_not_add_privilege_as_root(monkeypatch):
+    from thefuck.rules import pkg_manager_refresh
+
+    monkeypatch.setattr(pkg_manager_refresh.os, "geteuid", lambda: 0)
+    cmd = Command(
+        script="apk add libfoo",
+        stderr="ERROR: unable to select packages: libfoo (no such package)",
+    )
+    assert pkg_manager_refresh.get_new_command(cmd) == "apk update && apk add libfoo"
+
+
+def test_pkg_manager_refresh_uses_doas_when_sudo_is_unavailable(monkeypatch):
+    from thefuck.rules import pkg_manager_refresh
+
+    monkeypatch.setattr(pkg_manager_refresh.os, "geteuid", lambda: 1000)
+    monkeypatch.setattr(
+        pkg_manager_refresh.shutil, "which",
+        lambda command: "/usr/bin/doas" if command == "doas" else None,
+    )
+    cmd = Command(
+        script="xbps-install libfoo",
+        stderr="Package `libfoo' not found in repository pool.",
+    )
+    assert pkg_manager_refresh.get_new_command(cmd) == (
+        "doas xbps-install -S && xbps-install libfoo"
+    )
 
 
 def test_sl_ls():

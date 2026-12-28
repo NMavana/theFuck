@@ -5,8 +5,10 @@
 `thefuck` corrige la dernière commande shell qui a échoué. C'est un clone
 moderne de [nvbn/thefuck](https://github.com/nvbn/thefuck), réécrit pour :
 
-- fonctionner sous Python 3.9+ sans dépendre de `distutils` (retiré de la
-  stdlib en Python 3.12, donc présent sur Ubuntu 24.04) ;
+- fonctionner sous Python 3.9+ sans dépendre de `distutils` ;
+- fonctionner sur différentes distributions Linux, en préférant bash et en
+  utilisant sh comme repli quand bash n'est pas installé (les messages d'erreur
+  peuvent alors varier et certaines règles spécifiques ne pas correspondre) ;
 - ajouter une couche de sécurité (commandes non réexécutées automatiquement,
   timeout, anti-boucle) absente de l'original ;
 - fusionner automatiquement les corrections en cascade au lieu de s'arrêter
